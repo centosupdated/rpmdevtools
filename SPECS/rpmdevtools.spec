@@ -2,14 +2,15 @@
 
 Name:           rpmdevtools
 Version:        8.3
-Release:        5%{?dist}
+Release:        7%{?dist}
 Summary:        RPM Development Tools
 
 # rpmdev-setuptree is GPLv2, everything else GPLv2+
 License:        GPLv2+ and GPLv2
-URL:            https://fedorahosted.org/rpmdevtools/
-Source0:        https://fedorahosted.org/released/rpmdevtools/%{name}-%{version}.tar.xz
+URL:            https://pagure.io/rpmdevtools
+Source0:        https://releases.pagure.org/rpmdevtools/%{name}-%{version}.tar.xz
 Patch0:         rpmdevtools-8.3-no_qa_robot.patch
+Patch1:         BZ-1337544-spectool-url-ignore-query.patch
 BuildArch:      noarch
 # help2man, pod2man, *python for creating man pages
 BuildRequires:  help2man
@@ -64,6 +65,7 @@ rpmdev-bumpspec     Bump revision in specfile
 %setup -q
 %if ! 0%{?fedora}
 %patch0 -p1 -b .no_qa_robot
+%patch1 -p1
 %endif
 
 
@@ -104,6 +106,13 @@ done
 
 
 %changelog
+* Thu Apr 16 2020 Michal Domonkos <mdomonko@redhat.com> - 8.3-7
+- Actually apply the spectool patch (RHBZ#1337544)
+
+* Mon Mar 30 2020 Michal Domonkos <mdomonko@redhat.com> - 8.3-6
+- spectool: ignore query string in URL (RHBZ#1337544)
+- Update upstream URLs (RHBZ#1502423)
+
 * Fri Dec 27 2013 Daniel Mach <dmach@redhat.com> - 8.3-5
 - Mass rebuild 2013-12-27
 
