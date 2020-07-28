@@ -8,7 +8,7 @@
 
 Name:           rpmdevtools
 Version:        8.10
-Release:        7%{?dist}
+Release:        8%{?dist}
 Summary:        RPM Development Tools
 
 # rpmdev-setuptree is GPLv2, everything else GPLv2+
@@ -17,6 +17,8 @@ URL:            https://pagure.io/rpmdevtools
 Source0:        https://releases.pagure.org/rpmdevtools/%{name}-%{version}.tar.xz
 
 Patch0:         rpmdevtools-8.10-no_qa_robot.patch
+Patch1:         BZ-1826299-spectool-url-ignore-query.patch
+Patch2:         BZ-1851499-port-to-str-return-values.patch
 BuildArch:      noarch
 # help2man, pod2man, *python for creating man pages
 BuildRequires:  help2man
@@ -82,6 +84,8 @@ rpmdev-bumpspec     Bump revision in specfile
 %setup -q
 %if ! 0%{?fedora}
 %patch0 -p1 -b .no_qa_robot
+%patch1 -p1
+%patch2 -p1
 %endif
 %if %{with python3}
 grep -lF "%{_bindir}/python " * \
@@ -130,6 +134,10 @@ done
 
 
 %changelog
+* Mon Jun 29 2020 Michal Domonkos <mdomonko@redhat.com> - 8.10-8
+- spectool: ignore query string in URL (RHBZ#1826299)
+- Fix TypeError in rpmdev-rmdevelrpms and rpmdev-checksig (RHBZ#1851499)
+
 * Mon Aug 13 2018 Thomas Woerner <twoerner@redhat.com> - 8.10-7
 - removed fakeroot requirement and all qa_robot scripts (RHBZ#1615605)
 - Fixed missing build requires for python3-devel
