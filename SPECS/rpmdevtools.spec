@@ -2,7 +2,7 @@
 
 Name:           rpmdevtools
 Version:        8.3
-Release:        7%{?dist}
+Release:        8%{?dist}
 Summary:        RPM Development Tools
 
 # rpmdev-setuptree is GPLv2, everything else GPLv2+
@@ -106,6 +106,9 @@ done
 
 
 %changelog
+* Mon Nov 23 2020 Michal Domonkos <mdomonko@redhat.com> - 8.3-8
+- spectool: fix regression in URL fragment handling (RHBZ#1899112)
+
 * Thu Apr 16 2020 Michal Domonkos <mdomonko@redhat.com> - 8.3-7
 - Actually apply the spectool patch (RHBZ#1337544)
 
