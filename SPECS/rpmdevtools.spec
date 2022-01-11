@@ -1,6 +1,6 @@
 Name:           rpmdevtools
-Version:        9.3
-Release:        7%{?dist}
+Version:        9.5
+Release:        1%{?dist}
 Summary:        RPM Development Tools
 
 # rpmdev-setuptree is GPLv2, everything else GPLv2+
@@ -9,17 +9,13 @@ URL:            https://pagure.io/rpmdevtools
 Source0:        https://releases.pagure.org/rpmdevtools/%{name}-%{version}.tar.xz
 Source1:        progressbar.py
 
-# Use Accept-Encoding: identity together with decode_content=False
-# This is to avoid text files downloaded gzipped
-Patch1:         https://pagure.io/rpmdevtools/pull-request/77.patch
-
 # Fedora-specific downstream patches
 ## Force legacy datestamp by default until rhbz#1715412 is resolved
 Patch1001:      0001-Force-legacy-datestamp-while-RHBZ-1715412-is-still-a.patch
 
 # RHEL-specific downstream patches
 ## Remove fakeroot dependency (rhbz#1905465)
-Patch2001:      rpmdevtools-9.3-no_qa_robot.patch
+Patch2001:      rpmdevtools-9.5-no_qa_robot.patch
 
 BuildArch:      noarch
 # help2man, pod2man, *python for creating man pages
@@ -134,6 +130,9 @@ cp %{SOURCE1} %{buildroot}%{_datadir}/rpmdevtools/
 
 
 %changelog
+* Fri Dec 10 2021 Michal Domonkos <mdomonko@redhat.com> - 9.5-1
+- Rebase to 9.5 (#2005756)
+
 * Tue Aug 10 2021 Mohan Boddu <mboddu@redhat.com> - 9.3-7
 - Rebuilt for IMA sigs, glibc 2.34, aarch64 flags
   Related: rhbz#1991688
